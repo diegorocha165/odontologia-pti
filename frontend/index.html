@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Odonto Quality - Frontend</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>Análise de Qualidade Radiográfica</h1>
+      <p class="subtitle">
+        Upload de radiografias panorâmicas e periapicais para avaliação técnica e pré-laudo.
+      </p>
+
+      <form id="analyze-form">
+        <label for="api-url">URL da API</label>
+        <input id="api-url" type="text" value="http://127.0.0.1:8000/api/v1/analyze" required />
+
+        <label for="image-type">Tipo de imagem</label>
+        <select id="image-type" required>
+          <option value="panoramica">Panorâmica</option>
+          <option value="periapical">Periapical</option>
+        </select>
+
+        <label for="file-input">Arquivo da radiografia</label>
+        <input id="file-input" type="file" accept="image/*" required />
+
+        <button type="submit">Analisar</button>
+      </form>
+
+      <section id="result-section" class="hidden">
+        <h2>Resultado</h2>
+        <pre id="result-json"></pre>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+  </html>

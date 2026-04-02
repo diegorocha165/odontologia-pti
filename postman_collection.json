@@ -1,0 +1,73 @@
+{
+  "info": {
+    "name": "Odonto Quality API",
+    "_postman_id": "b2f3a9a5-5b57-4b5d-9024-942869f8f9d1",
+    "description": "Colecao para testar a API de analise de qualidade radiografica odontologica.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/health",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "health"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Analyze Radiography",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": ""
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/analyze?image_type={{image_type}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "analyze"
+          ],
+          "query": [
+            {
+              "key": "image_type",
+              "value": "{{image_type}}"
+            }
+          ]
+        },
+        "description": "Envie uma imagem no campo file. image_type: panoramica ou periapical."
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000"
+    },
+    {
+      "key": "image_type",
+      "value": "panoramica"
+    }
+  ]
+}
